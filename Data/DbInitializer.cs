@@ -67,13 +67,44 @@ namespace RaceReader.Data
             var dbContext = serviceProvider.GetRequiredService<ApplicationDbContext>();
             if (!dbContext.Categories.Any())
             {
-                dbContext.Categories.AddRange(
-                    new Category { Name = "Autobiography" },
-                    new Category { Name = "Magazine" },
-                    new Category { Name = "Technical / Engineering" },
-                    new Category { Name = "History" }
-                );
+                var cat1 = new Category { Name = "Autobiography" };
+                var cat2 = new Category { Name = "Magazine" };
+                var cat3 = new Category { Name = "Technical / Engineering" };
+                var cat4 = new Category { Name = "History" };
+                
+                dbContext.Categories.AddRange(cat1, cat2, cat3, cat4);
                 await dbContext.SaveChangesAsync();
+                
+                if (!dbContext.Books.Any())
+                {
+                    dbContext.Books.AddRange(
+                        new Book {
+                            Title = "Ayrton Senna Biography",
+                            Author = "Jane Doe",
+                            Description = "The life of the legendary F1 driver. A deep look into his career and legacy.",
+                            CategoryId = cat1.Id,
+                            CoverImagePath = "/uploads/283df83c-1cd6-45b2-9b68-489c585d4692.png",
+                            PdfFilePath = "/uploads/9e037279-bb44-47b1-8623-aeca4b076f83.pdf"
+                        },
+                        new Book {
+                            Title = "F1 2024 Technical Review",
+                            Author = "Giorgio Piola",
+                            Description = "A deep dive into the engineering and aerodynamics of 2024 F1 cars.",
+                            CategoryId = cat3.Id,
+                            CoverImagePath = "/uploads/32ebea11-bce1-4d92-957a-af330785122e.png",
+                            PdfFilePath = "/uploads/ac773fc4-bf28-4644-a2bd-4dc911bd542a.pdf"
+                        },
+                        new Book {
+                            Title = "How to Build a Car",
+                            Author = "Adrian Newey",
+                            Description = "The autobiography of the world's greatest Formula 1 designer.",
+                            CategoryId = cat1.Id,
+                            CoverImagePath = "/uploads/151a8c39-df7a-4a17-8feb-4b06ac940b72.png",
+                            PdfFilePath = "/uploads/c6c90745-1a24-43f0-808b-3176197b279d.pdf"
+                        }
+                    );
+                    await dbContext.SaveChangesAsync();
+                }
             }
 
             var testUserFromDb = await userManager.FindByEmailAsync("test@racereader.com");
